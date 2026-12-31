@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berry Privacy Quest</title>
+<style>
+:root{--berry:#a83d62;--pink:#ffe5ec;--cream:#fff9f0;--ink:#392b32;--mint:#dff2e7;--gold:#f4c96b}
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:linear-gradient(135deg,#fff0f3,#fff8e9 55%,#eaf7ef);color:var(--ink);min-height:100vh}
+header{padding:26px 18px 18px;text-align:center;background:radial-gradient(circle at 20% 10%,#fff 0 5%,transparent 6%),linear-gradient(120deg,#f8c9d6,#ffe8c6);border-bottom:4px solid #f3b5c6}
+.logo{font-size:42px}h1{margin:5px 0;font-size:clamp(27px,6vw,44px);color:#8e3154}header p{margin:6px auto;max-width:620px}
+main{width:min(960px,92%);margin:22px auto 50px}.topline{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.pill{background:#fff;border:2px solid #f2c2cf;border-radius:99px;padding:9px 14px;font-weight:700}.progress{height:12px;background:#f6dce3;border-radius:20px;overflow:hidden;margin:14px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,#b84c72,#e9a65e);transition:width .3s}
+.panel{background:rgba(255,255,255,.9);border:2px solid #f4d6dd;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 28px #9b5a6a13;margin:16px 0}
+h2{color:#963b5d;margin-top:0}.intro{font-size:1.05rem;line-height:1.65}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tile{background:var(--cream);border:2px solid #f2d8c1;border-radius:16px;padding:16px;text-align:left;cursor:pointer;transition:.18s;color:var(--ink);font:inherit}.tile:hover{transform:translateY(-3px);border-color:#d987a2}.tile strong{display:block;color:#963b5d;margin:7px 0}.emoji{font-size:27px}
+button{font:inherit}.primary{border:0;border-radius:99px;background:var(--berry);color:white;padding:12px 21px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #722743}.primary:hover{filter:brightness(1.08)}.secondary{border:2px solid #d98aa3;background:white;color:#873451;border-radius:99px;padding:10px 17px;font-weight:700;cursor:pointer}
+.question{font-size:1.18rem;font-weight:800;line-height:1.5}.answers{display:grid;gap:10px;margin:18px 0}.answer{border:2px solid #ead6dc;background:#fffaf8;border-radius:14px;padding:13px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}.answer:hover{border-color:#c76b8a}.answer:disabled{cursor:default;opacity:1}.answer.correct{background:#e5f6eb;border-color:#62ad7d}.answer.wrong{background:#fff0ed;border-color:#d77b6e}.feedback{min-height:28px;font-weight:700;margin:10px 0}.muted{color:#76666d;font-size:.93rem;line-height:1.55}.policy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.policy-card{padding:15px;background:#fff9f3;border:1px solid #f1d8c6;border-radius:15px;line-height:1.55}.policy-card b{color:#963b5d}.footer{text-align:center;color:#76666d;font-size:.85rem;margin:28px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🍓 🧁 🍞</div>
+  <h1>Berry Privacy Quest</h1>
+  <p>Khám phá chính sách quyền riêng tư của <b>Berry: Bakery Tiles</b> qua những màn chơi nhỏ!</p>
+</header>
+<main>
+  <div class="topline">
+    <span class="pill">⭐ Điểm: <span id="score">0</span></span>
+    <span class="pill">🍰 Màn: <span id="stage">Khởi động</span></span>
+    <span class="pill">🏆 Huy hiệu: <span id="badges">0</span>/5</span>
+  </div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <section class="panel" id="home">
+    <h2>Chào mừng đến tiệm bánh Berry!</h2>
+    <p class="intro">Mỗi chiếc bánh ẩn chứa một thông tin về quyền riêng tư. Chọn một quầy để tìm hiểu, sau đó vượt qua câu hỏi trắc nghiệm để nhận huy hiệu. Đây là trò chơi học tập dựa trên nội dung tệp Privacy Policy được cung cấp.</p>
+    <div class="tiles">
+      <button class="tile" onclick="showSection('data')"><span class="emoji">📦</span><strong>Quầy thu thập dữ liệu</strong><span class="muted">Ứng dụng thu thập những gì?</span></button>
+      <button class="tile" onclick="showSection('rights')"><span class="emoji">🗝️</span><strong>Quầy quyền của bạn</strong><span class="muted">Truy cập, sửa và xóa dữ liệu.</span></button>
+      <button class="tile" onclick="showSection('sharing')"><span class="emoji">🌍</span><strong>Quầy chia sẻ & bảo mật</strong><span class="muted">Bên thứ ba, chuyển dữ liệu, an toàn.</span></button>
+      <button class="tile" onclick="showSection('retention')"><span class="emoji">⏳</span><strong>Quầy lưu trữ</strong><span class="muted">Dữ liệu được giữ trong bao lâu?</span></button>
+    </div>
+    <p style="margin-top:22px"><button class="primary" onclick="startQuiz()">🎮 Bắt đầu thử thách</button></p>
+  </section>
+
+  <section class="panel" id="learn" hidden>
+    <h2 id="learnTitle"></h2><div id="learnBody" class="intro"></div>
+    <button class="primary" onclick="startQuiz()">🧁 Làm bài thử thách</button>
+    <button class="secondary" onclick="showSection('home')">← Về sảnh chính</button>
+  </section>
+
+  <section class="panel" id="game" hidden>
+    <div class="topline"><span class="pill" id="qCount">Câu 1/5</span><span class="pill">🎯 Chọn đáp án đúng</span></div>
+    <p class="question" id="question"></p><div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button class="primary" id="next" onclick="nextQuestion()" hidden>Câu tiếp theo →</button>
+  </section>
+
+  <section class="panel" id="result" hidden>
+    <h2>🎉 Hoàn thành ca làm ở tiệm bánh!</h2>
+    <p class="intro" id="resultText"></p>
+    <div class="pill" style="display:inline-block">🏆 Huy hiệu đã nhận: <span id="finalBadges">0</span>/5</div>
+    <p><button class="primary" onclick="startQuiz()">Chơi lại</button> <button class="secondary" onclick="showSection('home')">Về sảnh chính</button></p>
+  </section>
+
+  <section class="panel">
+    <h2>📖 Tóm tắt chính sách</h2>
+    <div class="policy-grid">
+      <div class="policy-card"><b>Thông tin có thể thu thập</b><br>Địa chỉ IP, trang đã truy cập, thời điểm và thời lượng truy cập, thời gian dùng ứng dụng, hệ điều hành di động.</div>
+      <div class="policy-card"><b>Cookie & công nghệ theo dõi</b><br>Có thể dùng cookies, SDK, pixels và công nghệ tương tự. Khi luật yêu cầu, cần xin đồng ý trước khi dùng công nghệ theo dõi không thiết yếu.</div>
+      <div class="policy-card"><b>Thời hạn lưu trữ</b><br>Dữ liệu người dùng cung cấp: thời gian sử dụng ứng dụng cộng 12 tháng. Dữ liệu tự động thu thập: tối đa 24 tháng. Dữ liệu tổng hợp, ẩn danh: vô thời hạn.</div>
+      <div class="policy-card"><b>Trẻ em</b><br>Ứng dụng không dành cho trẻ dưới 16 tuổi, hoặc độ tuổi cao hơn nếu luật áp dụng yêu cầu.</div>
+      <div class="policy-card"><b>Gỡ cài đặt</b><br>Gỡ ứng dụng sẽ ngừng thu thập thêm từ thiết bị, nhưng không tự động xóa dữ liệu đã được truyền đi.</div>
+      <div class="policy-card"><b>Liên hệ</b><br>Email yêu cầu truy cập, chỉnh sửa, xóa dữ liệu hoặc hỏi về quyền riêng tư: xngoc3997@gmail.com</div>
+    </div>
+    <p class="muted">Chính sách có hiệu lực từ 30/12/2026. Nội dung trò chơi là bản diễn giải ngắn gọn, không thay thế toàn văn chính sách.</p>
+  </section>
+  <div class="footer">Berry Privacy Quest · Học về quyền riêng tư theo cách vui nhộn 🍓</div>
+</main>
+<script>
+const sections={
+ data:{title:"📦 Quầy thu thập dữ liệu",body:"Khi bạn tải và sử dụng ứng dụng, thông tin có thể được thu thập gồm: địa chỉ IP của thiết bị; các trang trong ứng dụng bạn truy cập; ngày, giờ và thời lượng truy cập; tổng thời gian dùng ứng dụng; hệ điều hành di động. Ứng dụng hoặc SDK bên thứ ba cũng có thể sử dụng cookies, SDK, pixels và công nghệ tương tự."},
+ rights:{title:"🗝️ Quầy quyền của bạn",body:"Bạn có thể yêu cầu truy cập, chỉnh sửa hoặc xóa dữ liệu cá nhân; và rút lại sự đồng ý khi việc xử lý dựa trên sự đồng ý. Cư dân California có thêm các quyền theo CCPA/CPRA, gồm quyền biết, xóa, từ chối việc bán/chia sẻ dữ liệu và không bị phân biệt đối xử khi thực hiện quyền. Liên hệ: xngoc3997@gmail.com."},
+ sharing:{title:"🌍 Quầy chia sẻ & bảo mật",body:"Chính sách nêu dữ liệu tổng hợp, ẩn danh có thể được gửi định kỳ tới dịch vụ bên ngoài để cải thiện dịch vụ. Dữ liệu có thể được tiết lộ khi pháp luật yêu cầu, để bảo vệ quyền/lợi ích và an toàn, điều tra gian lận, đáp ứng yêu cầu của chính phủ, hoặc cho nhà cung cấp dịch vụ đáng tin cậy. Dữ liệu có thể được chuyển ra ngoài quốc gia cư trú; khi luật yêu cầu, nhà cung cấp sẽ áp dụng cơ chế bảo vệ phù hợp. Ứng dụng sử dụng Google Play Services."},
+ retention:{title:"⏳ Quầy lưu trữ",body:"Dữ liệu do người dùng cung cấp được giữ trong thời gian sử dụng ứng dụng cộng 12 tháng, trừ khi luật yêu cầu lâu hơn. Dữ liệu tự động thu thập được giữ tối đa 24 tháng. Dữ liệu tổng hợp và ẩn danh được giữ vô thời hạn. Dữ liệu cần cho tuân thủ pháp luật được giữ theo thời hạn luật định. Việc gỡ ứng dụng ngừng thu thập tiếp, nhưng không tự xóa dữ liệu đã truyền."}
+};
+const qs=[
+{q:"Thông tin nào được nêu là có thể được ứng dụng thu thập?",a:["Địa chỉ IP của thiết bị","Mật khẩu ngân hàng","Danh bạ điện thoại trong mọi trường hợp","Tin nhắn riêng tư"],c:0,e:"Chính sách liệt kê địa chỉ IP, trang truy cập, thời điểm/thời lượng và hệ điều hành di động."},
+{q:"Dữ liệu tự động thu thập được lưu tối đa bao lâu theo chính sách?",a:["12 tháng","24 tháng","5 năm","Vô thời hạn"],c:1,e:"Dữ liệu tự động thu thập: tối đa 24 tháng, trừ khi cần giữ lâu hơn để tuân thủ pháp luật."},
+{q:"Gỡ cài đặt ứng dụng có tự động xóa dữ liệu đã truyền đi không?",a:["Có, tất cả dữ liệu đều bị xóa","Không, gỡ cài đặt chỉ ngừng thu thập thêm từ thiết bị","Chỉ xóa dữ liệu tổng hợp","Chính sách không nói về gỡ cài đặt"],c:1,e:"Chính sách nói rõ gỡ ứng dụng ngừng thu thập thêm, nhưng không tự động xóa dữ liệu đã truyền."},
+{q:"Bạn gửi yêu cầu truy cập, chỉnh sửa hoặc xóa dữ liệu qua đâu?",a:["xngoc3997@gmail.com","support@berry.example","Chỉ qua cửa hàng ứng dụng","Không có cách liên hệ"],c:0,e:"Email liên hệ được nêu trong chính sách là xngoc3997@gmail.com."},
+{q:"Ứng dụng không dành cho nhóm tuổi nào?",a:["Dưới 10 tuổi","Dưới 13 tuổi","Dưới 16 tuổi (hoặc cao hơn nếu luật yêu cầu)","Dưới 18 tuổi trong mọi quốc gia"],c:2,e:"Mục Children nêu ứng dụng không dành cho trẻ dưới 16 tuổi, hoặc độ tuổi cao hơn theo luật áp dụng."}
+];
+let index=0,score=0,answered=false;
+function hideAll(){['home','learn','game','result'].forEach(id=>document.getElementById(id).hidden=true)}
+function showSection(id){hideAll();if(id==='home'){document.getElementById('home').hidden=false;return}const s=sections[id];document.getElementById('learnTitle').textContent=s.title;document.getElementById('learnBody').textContent=s.body;document.getElementById('learn').hidden=false}
+function updateTop(){document.getElementById('score').textContent=score;document.getElementById('badges').textContent=Math.floor(score/10);document.getElementById('bar').style.width=(index/qs.length*100)+'%'}
+function startQuiz(){index=0;score=0;hideAll();document.getElementById('game').hidden=false;renderQuestion();updateTop()}
+function renderQuestion(){answered=false;const q=qs[index];document.getElementById('qCount').textContent=`Câu ${index+1}/${qs.length}`;document.getElementById('stage').textContent=`Thử thách ${index+1}`;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('next').hidden=true;const box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>choose(i,b);box.appendChild(b)});updateTop()}
+function choose(i,btn){if(answered)return;answered=true;const q=qs[index];[...document.querySelectorAll('.answer')].forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});if(i===q.c){score+=10;document.getElementById('feedback').textContent='✨ Chính xác! +10 điểm. '+q.e}else{btn.classList.add('wrong');document.getElementById('feedback').textContent='🍪 Chưa đúng. '+q.e}document.getElementById('next').hidden=false;document.getElementById('next').textContent=index===qs.length-1?'Xem kết quả 🏆':'Câu tiếp theo →';updateTop()}
+function nextQuestion(){index++;if(index<qs.length){renderQuestion()}else{hideAll();document.getElementById('result').hidden=false;document.getElementById('stage').textContent='Hoàn thành';document.getElementById('finalBadges').textContent=score/10;document.getElementById('resultText').textContent=`Bạn đạt ${score}/50 điểm và nhận ${score/10}/5 huy hiệu. ${score>=40?'Xuất sắc! Bạn đã nắm khá chắc các điểm chính.':score>=20?'Làm tốt! Xem lại phần tóm tắt để nhớ thêm nhé.':'Hãy ghé các quầy thông tin rồi thử lại nhé!'}`;document.getElementById('bar').style.width='100%';updateTop()}}
+</script>
+</body>
+</html>
